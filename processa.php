@@ -132,6 +132,16 @@ if (!isset($_POST['condicions'])) {
 // ampliacio 2: el missatge segons el tipus de client ara el fa la funcio missatgeTipus()
 $missatgeTipus = missatgeTipus($usuari['tipus']);
 
+// ACTIVITAT 9 · APARTAT 4: desar el client al fitxer.
+// va just despres de la validacio i ABANS del titol, i nomes si no hi ha cap error.
+// si ho poses abans de validar, el fitxer s'omple de registres a mitges.
+// crido desaClient() i no desaClientCsv(), aixi el format el tria config.php
+if (count($errors) === 0) {
+    if (!desaClient($usuari)) {
+        $errors[] = 'No s\'han pogut desar les dades.';
+    }
+}
+
 // 5. el titol depen de si hi ha errors, per aixo el calculo ABANS d'incloure el header.
 // si ho fes despres, el header ja hauria escrit el <title> i seria tard
 if (count($errors) > 0) {

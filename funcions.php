@@ -289,11 +289,47 @@ function desaClientJson(array $client): bool
 
     // 3. reescriure-ho tot.
     // JSON_PRETTY_PRINT: amb salts de linia i sagnat, si no surt tot en una linia.
-    // JSON_UNESCAPED_UNICODE: els accents surten be i no com a è
+    // JSON_UNESCAPED_UNICODE: els accents surten be i no com a \u00e8
     $text = json_encode($clients, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
 
     // file_put_contents() torna false si no ha pogut escriure
     return file_put_contents(FITXER_JSON, $text) !== false;
+}
+
+/*
+    APARTAT 4 · Triar el format amb una linia
+    - desaClient() i llegeixClients() miren FORMAT_DADES de config.php i criden
+      la funcio del format que toca.
+    - processa.php i clients.php nomes criden aquestes dues, aixi no saben en quin
+      format es desen les dades i no els cal saber-ho.
+*/
+
+/**
+ * Desa un client en el format triat a config.php.
+ *
+ * @param array $client Array associatiu amb les dades del client
+ * @return bool         true si s'ha pogut desar
+ */
+function desaClient(array $client): bool
+{
+    if (FORMAT_DADES === 'json') {
+        return desaClientJson($client);
+    }
+    // si no es json, csv
+    return desaClientCsv($client);
+}
+
+/**
+ * Llegeix tots els clients del format triat a config.php.
+ *
+ * @return array Array d'arrays associatius, un per client
+ */
+function llegeixClients(): array
+{
+    if (FORMAT_DADES === 'json') {
+        return llegeixClientsJson();
+    }
+    return llegeixClientsCsv();
 }
 
 // no tanco el php al final per si queda algun espai, igual que a config.php
