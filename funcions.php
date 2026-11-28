@@ -151,4 +151,83 @@ function salutacio(): string
     }
 }
 
+/*
+    ACTIVITAT 9 · Fitxers, CSV i JSON
+
+    APARTAT 2 · Fer-ho amb CSV
+    - desaClientCsv(): afegeix un client al final del fitxer clients.csv.
+    - llegeixClientsCsv(): torna tots els clients del fitxer en un array d'arrays.
+    - El fitxer s'obre amb el mode 'a' (afegir al final). Amb 'w' cada registre nou
+      esborraria tots els d'abans.
+    - Faig servir fputcsv() i no implode(','). Si una adreca porta una coma,
+      fputcsv() posa el camp entre cometes i el fitxer no es trenca.
+*/
+
+/**
+ * Afegeix un client al fitxer CSV.
+ *
+ * @param array $client Array associatiu amb les dades del client
+ * @return bool         true si s'ha pogut desar
+ */
+function desaClientCsv(array $client): bool
+{
+    // si la carpeta dades no existeix la creo. sense aixo fopen dona Permission denied
+    if (!is_dir(CARPETA_DADES)) {
+        mkdir(CARPETA_DADES, 0777, true);
+    }
+
+    // ho miro ABANS d'obrir-lo, perque fopen amb 'a' ja el crea i despres sempre existiria
+    $esNou = !file_exists(FITXER_CSV);
+
+    // 'a' vol dir afegir al final. si no es pot obrir torna false
+    $fitxer = fopen(FITXER_CSV, 'a');
+    if ($fitxer === false) {
+        return false;
+    }
+
+    // la fila de capcaleres nomes la primera vegada.
+    // array_keys() torna les claus de l'array: nom, cognoms, correu...
+    if ($esNou) {
+        fputcsv($fitxer, array_keys($client));
+    }
+
+    // i la fila amb les dades del client. array_values() torna nomes els valors
+    fputcsv($fitxer, array_values($client));
+
+    // sempre tancar el fitxer quan acabo
+    fclose($fitxer);
+    return true;
+}
+
+/**
+ * Llegeix tots els clients del fitxer CSV.
+ *
+ * @return array Array d'arrays associatius, un per client (buit si no n'hi ha cap)
+ */
+function llegeixClientsCsv(): array
+{
+    // si encara no s'ha registrat ningu el fitxer no existeix.
+    // torno un array buit i aixi clients.php no peta el primer dia
+    if (!file_exists(FITXER_CSV)) {
+        return [];
+    }
+
+    // 'r' vol dir nomes llegir
+    $fitxer = fopen(FITXER_CSV, 'r');
+
+    // la primera linia del fitxer son les capcaleres (nom, cognoms...)
+    $capcaleres = fgetcsv($fitxer);
+
+    // fgetcsv() llegeix una linia cada vegada i torna false quan arriba al final.
+    // array_combine() ajunta les capcaleres (claus) amb la fila (valors) i em torna
+    // el mateix tipus d'array associatiu que tenia al formulari
+    $clients = [];
+    while (($fila = fgetcsv($fitxer)) !== false) {
+        $clients[] = array_combine($capcaleres, $fila);
+    }
+
+    fclose($fitxer);
+    return $clients;
+}
+
 // no tanco el php al final per si queda algun espai, igual que a config.php
