@@ -230,4 +230,70 @@ function llegeixClientsCsv(): array
     return $clients;
 }
 
+/*
+    APARTAT 3 · Fer-ho amb JSON
+    - llegeixClientsJson(): llegeix el fitxer sencer i el converteix en un array.
+    - desaClientJson(): llegeix tots els clients, hi afegeix el nou i reescriu el fitxer.
+    - Amb JSON no es pot fer servir FILE_APPEND. Ho he provat desant dos clients amb
+      FILE_APPEND i al fitxer queden dues llistes enganxades, amb un ][ al mig.
+      Despres json_decode() torna NULL i json_last_error_msg() diu "Syntax error",
+      perque un fitxer JSON nomes pot tenir una sola estructura.
+    - Per aixo desar en JSON son tres passos: llegir-ho tot, afegir-hi el client
+      i tornar-ho a escriure tot. Amb mil clients es reescriuen els mil cada vegada.
+*/
+
+/**
+ * Llegeix tots els clients del fitxer JSON.
+ *
+ * @return array Array d'arrays associatius, un per client (buit si no n'hi ha cap)
+ */
+function llegeixClientsJson(): array
+{
+    // igual que amb el CSV: si no hi ha fitxer, array buit
+    if (!file_exists(FITXER_JSON)) {
+        return [];
+    }
+
+    // file_get_contents() llegeix tot el fitxer de cop i el torna com un text
+    $text = file_get_contents(FITXER_JSON);
+
+    // el true fa que torni arrays associatius i no objectes
+    $clients = json_decode($text, true);
+
+    // si el fitxer esta malmes, json_decode torna null. llavors torno un array buit
+    if (!is_array($clients)) {
+        return [];
+    }
+
+    return $clients;
+}
+
+/**
+ * Afegeix un client al fitxer JSON.
+ *
+ * @param array $client Array associatiu amb les dades del client
+ * @return bool         true si s'ha pogut desar
+ */
+function desaClientJson(array $client): bool
+{
+    // la carpeta, igual que a desaClientCsv()
+    if (!is_dir(CARPETA_DADES)) {
+        mkdir(CARPETA_DADES, 0777, true);
+    }
+
+    // 1. llegir-ho tot
+    $clients = llegeixClientsJson();
+
+    // 2. afegir-hi el nou al final de l'array
+    $clients[] = $client;
+
+    // 3. reescriure-ho tot.
+    // JSON_PRETTY_PRINT: amb salts de linia i sagnat, si no surt tot en una linia.
+    // JSON_UNESCAPED_UNICODE: els accents surten be i no com a è
+    $text = json_encode($clients, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+
+    // file_put_contents() torna false si no ha pogut escriure
+    return file_put_contents(FITXER_JSON, $text) !== false;
+}
+
 // no tanco el php al final per si queda algun espai, igual que a config.php
