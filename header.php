@@ -44,6 +44,8 @@ if (!isset($titolPagina)) {
         <p class="usuari">
         <?php if (isset($_SESSION['usuari'])): ?>
             Hola, <strong><?= htmlspecialchars($_SESSION['nom']) ?></strong>
+            <!-- activitat 9: l'enllac a la llista de clients, al costat del salut -->
+            &middot; <a href="clients.php">Clients</a>
             &middot; <a href="sortir.php">Sortir</a>
         <?php else: ?>
             <a href="login.php">Iniciar sessió</a>
