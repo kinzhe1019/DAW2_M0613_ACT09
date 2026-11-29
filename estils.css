@@ -162,7 +162,11 @@ header .usuari a {
 */
 
 /* la taula de clients te moltes columnes i no hi cap al main de 500px.
-   amb overflow-x auto surt una barra per fer scroll de costat */
+   amb el margin negatiu la caixa surt 350px per cada costat (1200px en total),
+   aixi a la pantalla de l'ordinador es veu sencera. si encara no hi cap,
+   overflow-x auto posa una barra per fer scroll de costat */
 .taula-clients {
+    margin: 0 -350px;
     overflow-x: auto;
+    font-size: 14px;
 }
