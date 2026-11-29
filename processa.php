@@ -137,6 +137,11 @@ $missatgeTipus = missatgeTipus($usuari['tipus']);
 // si ho poses abans de validar, el fitxer s'omple de registres a mitges.
 // crido desaClient() i no desaClientCsv(), aixi el format el tria config.php
 if (count($errors) === 0) {
+    // ampliacio: la data i l'hora del registre, a l'array ABANS de desar-lo.
+    // aixi es desa al fitxer i surt com una columna mes a la taula de clients.php
+    // el format Y-m-d es el mateix que el de la data de naixement (i al JSON les / sortirien com a \/)
+    $usuari['data'] = date('Y-m-d H:i:s');
+
     if (!desaClient($usuari)) {
         $errors[] = 'No s\'han pogut desar les dades.';
     }

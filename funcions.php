@@ -54,6 +54,8 @@ function etiqueta(string $clau): string
         'origen'     => 'Com ens has conegut',
         'butlleti'   => 'Vol rebre ofertes',
         'condicions' => 'Accepta les condicions',
+        // activitat 9 (ampliacio): la data i l'hora del registre
+        'data'       => 'Data de registre',
     ];
 
     // si la clau no esta a la llista no peta: torna el nom amb la primera lletra en majuscula
