@@ -1,0 +1,50 @@
+[
+    {
+        "nom": "Aina",
+        "cognoms": "Puig Vallès",
+        "naixement": "2004-05-01",
+        "telefon": "600111222",
+        "correu": "aina@exemple.cat",
+        "usuari": "ainapuig",
+        "carrer": "Carrer Major, 12",
+        "poblacio": "Sabadell",
+        "cp": "08201",
+        "tipus": "particular",
+        "origen": "amics",
+        "butlleti": "Si",
+        "condicions": "Si",
+        "data": "2026-11-29 10:24:13"
+    },
+    {
+        "nom": "Marc",
+        "cognoms": "Ferrer",
+        "naixement": "2004-05-01",
+        "telefon": "600111222",
+        "correu": "marc@exemple.cat",
+        "usuari": "marcf",
+        "carrer": "Rambla, 45, 2n 1a",
+        "poblacio": "Terrassa",
+        "cp": "08201",
+        "tipus": "estudiant",
+        "origen": "amics",
+        "butlleti": "No",
+        "condicions": "Si",
+        "data": "2026-11-29 10:25:50"
+    },
+    {
+        "nom": "Núria",
+        "cognoms": "Solà i Roig",
+        "naixement": "2004-05-01",
+        "telefon": "600111222",
+        "correu": "nuria@exemple.cat",
+        "usuari": "nuriasr",
+        "carrer": "Avinguda de França 3",
+        "poblacio": "Castellar del Vallès",
+        "cp": "08201",
+        "tipus": "empresa",
+        "origen": "amics",
+        "butlleti": "No",
+        "condicions": "Si",
+        "data": "2026-11-29 10:27:08"
+    }
+]

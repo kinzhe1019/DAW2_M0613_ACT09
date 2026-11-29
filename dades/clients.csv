@@ -1,0 +1,4 @@
+nom,cognoms,naixement,telefon,correu,usuari,carrer,poblacio,cp,tipus,origen,butlleti,condicions,data
+Aina,"Puig Vallès",2004-05-01,600111222,aina@exemple.cat,ainapuig,"Carrer Major, 12",Sabadell,08201,particular,amics,Si,Si,"2026-11-29 10:16:42"
+Marc,Ferrer,2004-05-01,600111222,marc@exemple.cat,marcf,"Rambla, 45, 2n 1a",Terrassa,08201,estudiant,amics,No,Si,"2026-11-29 10:18:05"
+Núria,"Solà i Roig",2004-05-01,600111222,nuria@exemple.cat,nuriasr,"Avinguda de França 3","Castellar del Vallès",08201,empresa,amics,No,Si,"2026-11-29 10:19:31"
