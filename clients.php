@@ -67,6 +67,9 @@ require 'header.php';
             </table>
             </div>
 
+            <!-- ampliacio: exporta.php baixa tots els clients en un fitxer clients.json -->
+            <a class="tornar" href="exporta.php">Descarregar en JSON</a>
+
         <?php endif; ?>
 
 <?php
